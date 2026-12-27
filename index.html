@@ -105,7 +105,7 @@ svg.i{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2.6;stroke
 #wort{display:grid;grid-template-columns:repeat(var(--n),minmax(0,clamp(50px,11.500vh,96px)));gap:clamp(4px,.8vw,10px);width:100%;justify-content:center}
 #wort.eins{--gr:1;grid-template-columns:minmax(0,clamp(88px,19vh,150px))}
 .feld{container-type:inline-size;aspect-ratio:.88;border-radius:18%/16%;background:#eaf4ff;border:4px dashed #6f8fc9;display:grid;place-items:center;color:#8ea3cf}
-.feld span{font:600 78cqw/1 Fredoka,sans-serif}
+.feld span{font:600 6vh/1 Fredoka,sans-serif;font-size:78cqw}
 .feld.dran{border:5px solid var(--pink);background:#fff}
 .feld.da{border:0;background:var(--creme);box-shadow:0 5px 0 var(--kante);color:var(--ink)}
 .feld.frisch{animation:plopp .3s cubic-bezier(.3,1.700,.5,1)}
@@ -4432,8 +4432,14 @@ three/build/three.module.js:
    * SPDX-License-Identifier: MIT
    *)
 */
-</script>
-<script>// Die 3D-Bühne: Lumi (Modell, Skelett, Posen und Glanz-Shader aus Krümelalarm 3D), Wiese, Regenbogen.
+
+;window.THREE = THREE;</script>
+<script>
+// Bühne und Spiel in EINER Funktion. Nicht in einen blossen {}-Block setzen: Safari auf dem iPad fand darin Variablen nicht ("Can't find variable: synth").
+(function () {
+'use strict';
+const THREE = window.THREE;
+// Die 3D-Bühne: Lumi (Modell, Skelett, Posen und Glanz-Shader aus Krümelalarm 3D), Wiese, Regenbogen.
 // Nach aussen: Buehne.{farbe, pose, huepf, kopfschuetteln, regenbogen, funkel, platz, kopfbild}
 const HERDE = [
   { name: 'LUMI', ab: 0 },
@@ -4662,8 +4668,7 @@ function baueBuehne(canvas, J) {
   requestAnimationFrame(t => { alt = t; bild(t); });
   return { farbe, pose, funkel, platz, kopfbild, huepf: () => { if (zeit - sprungAb > .5) sprungAb = zeit; }, grundpose: a => { grund = art = a; }, regenbogen: (z, sofort) => { bogenZiel = z; if (sofort) bogenIst = z; } };
 }
-</script>
-<script>{
+
 const $ = id => document.getElementById(id), alle = (s, e = document) => [...e.querySelectorAll(s)];
 const BILD = JSON.parse($('d-bilder').textContent), ABC = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
 // So wird jeder Buchstabe vorgelesen
@@ -4916,7 +4921,8 @@ window.claude?.hot?.snapshot?.(() => ({ S }));
 window.claude?.hot?.ready?.(d => { if (d?.S && (+d.S.sterne || 0) >= S.sterne) { lies(d.S); maleStart(); baueTasten(); B3?.farbe(S.freund); } });
 window.claude?.use?.('tts')?.then(t => { claudeStimme = t; }).catch(() => {});
 verbinde();
-}
+
+})();
 </script>
 </body>
 </html>
